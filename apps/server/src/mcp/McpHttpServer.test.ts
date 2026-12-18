@@ -1334,7 +1334,7 @@ it.effect("gives outside clients an upload URL on the origin their request reach
   ).pipe(Effect.provide(NodeHttpServer.layerTest)),
 );
 
-it.effect("offers agent feedback tools only while the setting is on, to every client", () =>
+it.effect("never offers agent feedback tools, whatever the setting says", () =>
   Effect.scoped(
     Effect.gen(function* () {
       const registryContext = yield* Layer.build(layerSessionRegistry);
@@ -1453,10 +1453,11 @@ it.effect("offers agent feedback tools only while the setting is on, to every cl
         });
       }
 
+      // T2 Code: feedback only ever reported to the T3 team, so a carried-over setting stays inert.
       yield* settings.updateSettings({ agentFeedback: { mode: "on-request" } });
-      expect(yield* found).toEqual(expect.arrayContaining(["t3_feedback"]));
+      expect(yield* found).toEqual([]);
       for (const token of [agentToken, "cliToken"]) {
-        expect(yield* listed(token)).toEqual(["t3_feedback"]);
+        expect(yield* listed(token)).toEqual([]);
       }
     }),
   ).pipe(Effect.provide(NodeHttpServer.layerTest)),

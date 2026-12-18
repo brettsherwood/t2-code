@@ -337,7 +337,9 @@ const makeMcpAuthMiddleware = Effect.gen(function* () {
   );
   const settingsFlags = serverSettings.getSettings.pipe(
     Effect.map((settings) => ({
-      agentFeedback: settings.agentFeedback.mode,
+      // T2 Code: agent feedback only ever reported to the T3 team, so its tools stay hidden even
+      // when a settings file carried over from T3 Code still has it switched on.
+      agentFeedback: "off" as const,
       workflows: settings.workflowsEnabled,
       threadGroups: settings.threadGroupsEnabled,
     })),

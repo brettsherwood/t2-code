@@ -1,27 +1,13 @@
-<p align="center">
-  <a href="https://t3.codes">
-    <img src="./assets/prod/t3-black-web-icon-192x192.png" width="80" height="80" alt="T3 Code logo" />
-  </a>
-</p>
+<h1 align="center">T2 Code</h1>
 
-<h1 align="center">T3 Code</h1>
+<p align="center"><strong>T3 Code, minus the telemetry.</strong></p>
 
-<p align="center">The open-source control plane for coding agents.</p>
-
-<p align="center">
-  <a href="https://t3.codes/download"><strong>Download</strong></a> ·
-  <a href="https://apps.apple.com/us/app/t3-code-remote-claude-more/id6787819824">iOS</a> ·
-  <a href="https://play.google.com/store/apps/details?id=com.t3tools.t3code">Android</a> ·
-  <a href="https://app.t3.codes">Web</a> ·
-  <a href="./docs/README.md">Docs</a> ·
-  <a href="https://discord.gg/jn4EGJjrvv">Discord</a>
-</p>
-
-<p align="center">
-  <a href="https://t3.codes">
-    <img src="./.github/readme/hero.webp" width="100%" alt="T3 Code on desktop with a finished Claude thread, next to the phone app asking to approve a command from Codex" />
-  </a>
-</p>
+> [!IMPORTANT]
+> **T2 Code is an unofficial fork** of the MIT-licensed [T3 Code](https://github.com/pingdotgg/t3code) source code. It is **not affiliated with, endorsed by, or maintained by T3 Tools, Inc.** "T3 Code", "T3 Connect", and the T3 logos are trademarks of T3 Tools, Inc. (see [TRADEMARK.md](./TRADEMARK.md)).
+>
+> The only intentional difference from upstream is that the code that sends product usage events, relay connection traces, mobile crash reports, and agent-feedback reports to T3's servers (`ingest.t3.codes`, Axiom) has been **removed from the application**, not merely switched off by environment variables. See [TELEMETRY-REMOVAL.md](./TELEMETRY-REMOVAL.md) for exactly what was removed and what was kept.
+>
+> Exporting diagnostics to **your own** OpenTelemetry receiver (Settings → Maintenance → Diagnostics) and the local resource monitor still work, because they never send data anywhere you didn't configure.
 
 T3 Code runs the coding agents on your machine and gives them one fast interface. Start a thread at your desk, then approve the next step from your phone.
 
